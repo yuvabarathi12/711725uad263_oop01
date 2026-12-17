@@ -2,7 +2,6 @@ from book import Book
 from ebook import EBook
 from library import Library
 
-
 library = Library("Campus Library")
 
 library.add(Book("Fluent Python", "Luciano Ramalho", 2))
@@ -13,9 +12,13 @@ library.add(
 
 library.add(EBook("Python Tricks", "Dan Bader", 5))
 
+print(len(library))
+print("Fluent Python" in library)
+print("Dune" in library)
 
-print(library.report())
+for item in library:
+    print(item)
 
-print(library.find("Python Tricks").loan_days())
+print(repr(library.find("Fluent Python")))
 
-print(library.find("Dune"))
+print(Book("Emma", "Jane Austen") == Book("Emma", "Jane Austen", 3))
